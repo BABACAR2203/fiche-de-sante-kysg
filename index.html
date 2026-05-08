@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Santé de l'Enfant — KYSG Yeumbeul Nord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="school-badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        République du Sénégal
+      </div>
+      <h1>
+        Fiche santé de l'enfant
+        <span class="hero-year">2025 / 2026</span>
+      </h1>
+      <p class="hero-sub">Keur Yaye Sokhna Gueye Bilingual School — Yeumbeul Nord</p>
+      <div class="hero-meta">
+        <span>Un Peuple – Un But – Une Foi</span>
+        <span>Ministère de l'Éducation Nationale</span>
+        <span>Agence Nationale de la Petite Enfance</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-bar">
+      <div class="prog-seg active" id="seg-0"></div>
+      <div class="prog-seg" id="seg-1"></div>
+      <div class="prog-seg" id="seg-2"></div>
+      <div class="prog-seg" id="seg-3"></div>
+    </div>
+    <div class="step-labels">
+      <span class="step-label active" id="lbl-0">1. Identité</span>
+      <span class="step-label" id="lbl-1">2. Médical</span>
+      <span class="step-label" id="lbl-2">3. Allergies</span>
+      <span class="step-label" id="lbl-3">4. Autorisation</span>
+    </div>
+  </div>
+
+  <main class="form-body" id="form-body">
+
+    <!-- ═══ ÉTAPE 1 — IDENTITÉ ═══ -->
+    <div class="step active" id="step-0">
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Informations de l'élève
+        </div>
+
+        <div class="field" id="fg-prenom">
+          <label class="lbl" for="prenom">Prénom et nom de l'enfant <span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom" placeholder="Ex : Thiecka Loum" autocomplete="name" />
+          <div class="err-msg">Ce champ est obligatoire.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" id="fg-section">
+            <label class="lbl" for="section">Section / Classe <span class="req">*</span></label>
+            <select id="section" name="section">
+              <option value="">— Sélectionner —</option>
+              <optgroup label="Maternelle">
+                <option value="PS">Petite Section (PS)</option>
+                <option value="MS">Moyenne Section (MS)</option>
+                <option value="GS">Grande Section (GS)</option>
+              </optgroup>
+              <optgroup label="Primaire">
+                <option value="CP">CP</option>
+                <option value="CE1">CE1</option>
+                <option value="CE2">CE2</option>
+                <option value="CM1">CM1</option>
+                <option value="CM2">CM2</option>
+              </optgroup>
+            </select>
+            <div class="err-msg">Veuillez sélectionner une classe.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="dob">Date de naissance</label>
+            <input type="date" id="dob" name="dob" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="poids">Poids actuel (kg)</label>
+            <input type="number" id="poids" name="poids" placeholder="Ex : 22" min="5" max="120" step="0.5" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="taille">Taille actuelle (cm)</label>
+            <input type="number" id="taille" name="taille" placeholder="Ex : 115" min="50" max="220" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Photo de l'élève</label>
+          <div class="photo-zone" onclick="document.getElementById('photo-input').click()" role="button" tabindex="0">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <p>Cliquer pour ajouter une photo (optionnel)</p>
+            <input type="file" id="photo-input" name="photo" accept="image/*" onchange="previewPhoto(this)" />
+            <img id="photo-preview" src="" alt="Aperçu photo de l'élève" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          Contacts en cas d'urgence
+        </div>
+
+        <div class="field" id="fg-parent1">
+          <label class="lbl" for="parent1">Parent / Tuteur 1 — Nom complet <span class="req">*</span></label>
+          <input type="text" id="parent1" name="parent1" placeholder="Ex : Fatou Diallo" />
+          <div class="err-msg">Ce champ est obligatoire.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" id="fg-tel1res">
+            <label class="lbl" for="tel1res">Tél. résidence <span class="req">*</span></label>
+            <input type="tel" id="tel1res" name="tel1res" placeholder="77 XXX XX XX" />
+            <div class="err-msg">Numéro de téléphone requis.</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="tel1bur">Tél. bureau</label>
+            <input type="tel" id="tel1bur" name="tel1bur" placeholder="77 XXX XX XX" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="parent2">Parent / Tuteur 2 — Nom complet</label>
+          <input type="text" id="parent2" name="parent2" placeholder="Optionnel" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="tel2res">Tél. résidence</label>
+            <input type="tel" id="tel2res" name="tel2res" placeholder="77 XXX XX XX" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="tel2bur">Tél. bureau</label>
+            <input type="tel" id="tel2bur" name="tel2bur" placeholder="77 XXX XX XX" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="medecin">Médecin traitant</label>
+            <input type="text" id="medecin" name="medecin" placeholder="Dr. Nom Prénom" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="tel-medecin">Tél. médecin</label>
+            <input type="tel" id="tel-medecin" name="tel_medecin" placeholder="77 XXX XX XX" />
+          </div>
+        </div>
+
+        <div class="field" id="fg-email">
+          <label class="lbl" for="email">Adresse email du parent <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="parent@email.com" />
+          <div class="err-msg">Adresse email invalide.</div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-next" onclick="goNext(0)">
+          Suivant — Questionnaire médical
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ ÉTAPE 2 — MÉDICAL ═══ -->
+    <div class="step" id="step-1">
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Questionnaire médical
+        </div>
+
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.6;">
+          Répondez à chacune des questions. Si vous répondez <strong>Oui</strong>, un champ de précision apparaîtra.
+        </p>
+
+        <!-- Fracture -->
+        <div class="field">
+          <label class="lbl">L'enfant a-t-il déjà subi une fracture, une luxation ou une entorse ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('fracture','oui',this)">
+              <input type="radio" name="fracture" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('fracture','non',this)">
+              <input type="radio" name="fracture" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-fracture">
+            <div class="field">
+              <label class="lbl" for="fracture-detail">Précisez la nature et la date approximative</label>
+              <input type="text" id="fracture-detail" name="fracture_detail" placeholder="Ex : fracture poignet droit en 2023" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Respiratoire -->
+        <div class="field">
+          <label class="lbl">L'enfant a-t-il ressenti des troubles respiratoires associés à l'effort ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('respi','oui',this)">
+              <input type="radio" name="respi" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('respi','non',this)">
+              <input type="radio" name="respi" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-respi">
+            <div class="field">
+              <label class="lbl" for="respi-detail">Précisez</label>
+              <input type="text" id="respi-detail" name="respi_detail" placeholder="Ex : asthmatique, traitement en cours..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Étourdissements -->
+        <div class="field">
+          <label class="lbl">Perte de connaissance, étourdissements ou douleurs thoraciques ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('etourd','oui',this)">
+              <input type="radio" name="etourd" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('etourd','non',this)">
+              <input type="radio" name="etourd" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-etourd">
+            <div class="field">
+              <label class="lbl" for="etourd-detail">Précisez</label>
+              <textarea id="etourd-detail" name="etourd_detail" placeholder="Décrivez les circonstances..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chaleur -->
+        <div class="field">
+          <label class="lbl">L'enfant a-t-il souffert de problèmes liés à la chaleur ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('chaleur','oui',this)">
+              <input type="radio" name="chaleur" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('chaleur','non',this)">
+              <input type="radio" name="chaleur" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-chaleur">
+            <div class="field">
+              <label class="lbl" for="chaleur-detail">Précisez</label>
+              <input type="text" id="chaleur-detail" name="chaleur_detail" placeholder="Ex : insolation, malaise..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Maladie chronique -->
+        <div class="field">
+          <label class="lbl">L'enfant a-t-il été diagnostiqué pour une maladie chronique ou récurrente ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('chronique','oui',this)">
+              <input type="radio" name="chronique" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('chronique','non',this)">
+              <input type="radio" name="chronique" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-chronique">
+            <div class="field">
+              <label class="lbl" for="chronique-detail">Précisez la maladie et le traitement</label>
+              <textarea id="chronique-detail" name="chronique_detail" placeholder="Ex : drépanocytose, diabète de type 1..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Médicaments -->
+        <div class="field">
+          <label class="lbl">L'enfant prend-il un ou des médicaments ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('meds','oui',this)">
+              <input type="radio" name="meds" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('meds','non',this)">
+              <input type="radio" name="meds" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-meds">
+            <div class="med-entry">
+              <div class="med-label">Médicament 1</div>
+              <div class="field">
+                <label class="lbl" for="med1-nom">Nom du médicament</label>
+                <input type="text" id="med1-nom" name="med1_nom" placeholder="Ex : Ventoline" />
+              </div>
+              <div class="field">
+                <label class="lbl" for="med1-pos">Posologie</label>
+                <input type="text" id="med1-pos" name="med1_posologie" placeholder="Ex : 2 bouffées en cas de crise" />
+              </div>
+            </div>
+            <div class="med-entry">
+              <div class="med-label">Médicament 2 (si applicable)</div>
+              <div class="field">
+                <label class="lbl" for="med2-nom">Nom du médicament</label>
+                <input type="text" id="med2-nom" name="med2_nom" placeholder="Ex : Amoxicilline" />
+              </div>
+              <div class="field">
+                <label class="lbl" for="med2-pos">Posologie</label>
+                <input type="text" id="med2-pos" name="med2_posologie" placeholder="Ex : 5ml le matin à jeun" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-prev" onclick="goPrev(1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Retour
+        </button>
+        <button class="btn-next" onclick="goNext(1)">
+          Suivant — Allergies
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ ÉTAPE 3 — ALLERGIES ═══ -->
+    <div class="step" id="step-2">
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Allergies
+        </div>
+
+        <div class="field">
+          <label class="lbl">L'enfant souffre-t-il d'allergies ?</label>
+          <div class="radio-group">
+            <label class="radio-opt" onclick="selectRadio('allerg','oui',this)">
+              <input type="radio" name="allerg" value="oui" /> Oui
+            </label>
+            <label class="radio-opt" onclick="selectRadio('allerg','non',this)">
+              <input type="radio" name="allerg" value="non" /> Non
+            </label>
+          </div>
+          <div class="conditional" id="cond-allerg">
+            <div class="field">
+              <label class="lbl" for="allerg-alim">Allergies alimentaires / végétales</label>
+              <textarea id="allerg-alim" name="allerg_alimentaire" placeholder="Ex : arachides, fruits à coque, gluten, latex végétal..."></textarea>
+            </div>
+            <div class="field">
+              <label class="lbl" for="allerg-animal">Allergies animales</label>
+              <textarea id="allerg-animal" name="allerg_animale" placeholder="Ex : venin d'abeille, poils de chat, poils de chien..."></textarea>
+            </div>
+            <div class="field">
+              <label class="lbl" for="allerg-med">Allergies médicamenteuses</label>
+              <textarea id="allerg-med" name="allerg_medicament" placeholder="Ex : pénicilline, ibuprofène..."></textarea>
+            </div>
+            <div class="field">
+              <label class="lbl" for="allerg-conduite">Conduite à tenir en cas de réaction</label>
+              <textarea id="allerg-conduite" name="allerg_conduite" placeholder="Ex : administrer EpiPen, appeler le 15, éviter tout contact..."></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-prev" onclick="goPrev(2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Retour
+        </button>
+        <button class="btn-next" onclick="goNext(2)">
+          Suivant — Autorisation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ ÉTAPE 4 — AUTORISATION ═══ -->
+    <div class="step" id="step-3">
+
+      <div class="auth-block">
+        <strong>Autorisation médicale</strong><br>
+        En signant la présente, j'autorise la structure <strong>DIPE Keur Yaye Sokhna Gueye</strong> à prodiguer les soins nécessaires. Si la direction le juge pertinent, j'autorise également à transporter mon enfant dans un établissement hospitalier ou de santé communautaire. De plus, s'il est impossible de joindre un parent ou un tuteur, j'autorise le médecin choisi par l'école de prodiguer à mon enfant tous les soins médicaux requis par son état.
+      </div>
+
+      <div class="auth-block">
+        <strong>Autre autorisation</strong><br>
+        J'autorise l'école à utiliser les informations renseignées dans ce formulaire dans le cadre exclusif du suivi médical de mon enfant. Ces données ne seront pas transmises à des tiers sans mon consentement explicite.
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          Signature du parent ou tuteur
+        </div>
+
+        <div class="field" id="fg-signame">
+          <label class="lbl" for="signame">Prénom et nom complet du signataire <span class="req">*</span></label>
+          <input type="text" id="signame" name="signame" placeholder="Nom complet du parent ou tuteur" />
+          <div class="err-msg">Ce champ est obligatoire.</div>
+        </div>
+
+        <div class="field" id="fg-sigdate">
+          <label class="lbl" for="sigdate">Date <span class="req">*</span></label>
+          <input type="date" id="sigdate" name="sigdate" />
+          <div class="err-msg">Veuillez indiquer une date.</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Signature (tracez votre signature ci-dessous)</label>
+          <div class="sig-container" id="sig-container">
+            <canvas id="sig-canvas"></canvas>
+            <div class="sig-placeholder" id="sig-placeholder">
+              <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+              Signez ici avec votre doigt ou votre souris
+            </div>
+          </div>
+          <button type="button" class="btn-clear-sig" onclick="clearSig()">✕ Effacer la signature</button>
+        </div>
+
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-prev" onclick="goPrev(3)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Retour
+        </button>
+        <button class="btn-next" id="btn-submit" onclick="submitForm()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer à la direction
+          <div class="spinner" id="btn-spinner"></div>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Fiche envoyée avec succès !</h2>
+    <p>
+      La direction de l'école KYSG a bien reçu la fiche de santé de votre enfant.<br>
+      Un email de confirmation vous sera envoyé si vous avez fourni votre adresse.
+    </p>
+    <div class="success-contact">
+      <strong>École KYSG — Yeumbeul Nord</strong><br>
+      📞 77 286 48 94<br>
+      ✉️ keuryayesokhna@gmail.com<br>
+      📷 @keur_yaye_sokhna
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2025 KYSG Bilingual School — Yeumbeul Nord</span>
+    <span>Données utilisées uniquement pour le suivi médical de l'élève</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
